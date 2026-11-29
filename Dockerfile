@@ -12,10 +12,7 @@ COPY . /var/www/html/
 # Set appropriate directory permissions
 RUN chown -R www-data:www-data /var/www/html
 
-# Support Railway dynamic PORT environment variable
-RUN sed -i 's/Listen 80/Listen ${PORT:-80}/' /etc/apache2/ports.conf
-RUN sed -i 's/:80/:${PORT:-80}/' /etc/apache2/sites-available/000-default.conf
-
 EXPOSE 80
 
-CMD ["apache2-foreground"]
+# Dynamically set Apache port at container boot from Railway's $PORT
+CMD ["sh", "-c", "PORT=${PORT:-80} && sed -i \"s/Listen [0-9]*/Listen $PORT/g\" /etc/apache2/ports.conf && sed -i \"s/<VirtualHost \\*:[0-9]*>/<VirtualHost \\*:$PORT>/g\" /etc/apache2/sites-available/000-default.conf && exec apache2-foreground"]
