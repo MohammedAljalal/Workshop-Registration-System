@@ -1,0 +1,14 @@
+# Environment and secrets
+.env
+.env.local
+*.log
+scratch/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs
+.idea/
+.vscode/

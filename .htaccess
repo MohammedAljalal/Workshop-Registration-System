@@ -1,0 +1,36 @@
+# Workshop Registration System – Apache Configuration
+
+# Disable directory listing
+Options -Indexes
+
+# Prevent direct access to config and includes
+<FilesMatch "^(database|config|includes)">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# Protect sensitive files
+<FilesMatch "\.(sql|md|env|log)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# Custom error pages
+ErrorDocument 403 /workshop-registration-system/auth/login.php
+ErrorDocument 404 /workshop-registration-system/index.php
+
+# PHP settings for security
+<IfModule mod_php.c>
+  php_flag expose_php Off
+  php_flag session.cookie_httponly On
+  php_flag session.use_strict_mode On
+</IfModule>
+
+# Enable URL rewriting
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /workshop-registration-system/
+
+  # Redirect root to index
+  RewriteRule ^$ index.php [L,QSA]
+</IfModule>

@@ -1,0 +1,10 @@
+{
+    "name": "university/workshop-registration-system",
+    "description": "Workshop Registration System - Advanced Web Technology CIT1303",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    }
+}

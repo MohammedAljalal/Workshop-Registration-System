@@ -1,0 +1,28 @@
+/* student.css – Student portal specific styles */
+
+.welcome-banner {
+  background: var(--color-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem 1.75rem;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::after {
+  content: '\F37F';
+  font-family: 'Bootstrap-Icons';
+  font-size: 7rem;
+  position: absolute;
+  right: 1rem; top: -1rem;
+  color: rgba(255,255,255,.07);
+  line-height: 1;
+}
+.welcome-banner h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .3rem; }
+.welcome-banner p  { font-size: .85rem; color: rgba(255,255,255,.75); margin: 0; }
+
+.ws-browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
