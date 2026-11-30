@@ -3,6 +3,7 @@
 .env.local
 *.log
 scratch/
+workshop_registration_system.sql
 
 # OS files
 .DS_Store
