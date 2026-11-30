@@ -28,6 +28,9 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Route root to index.php
+  RewriteRule ^$ index.php [L]
+
   # Block direct web access to internal application directories
   RewriteRule ^(database|config|includes)/ - [F,L]
 </IfModule>

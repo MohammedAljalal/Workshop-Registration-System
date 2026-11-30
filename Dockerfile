@@ -1,31 +1,21 @@
 FROM php:8.2-apache
 
-# Install PDO MySQL extension
+# Install PDO MySQL
 RUN docker-php-ext-install pdo pdo_mysql
 
-# Enable Apache rewrite module
-RUN a2enmod rewrite
+# Enable rewrite and dir modules
+RUN a2enmod rewrite dir
 
-# Configure explicit Apache VirtualHost with DocumentRoot and DirectoryIndex
-RUN echo '<VirtualHost *:80>\n\
-    DocumentRoot /var/www/html\n\
-    DirectoryIndex index.php index.html\n\
-    <Directory /var/www/html>\n\
-        Options -Indexes +FollowSymLinks\n\
-        AllowOverride All\n\
-        Require all granted\n\
-    </Directory>\n\
-    ErrorLog ${APACHE_LOG_DIR}/error.log\n\
-    CustomLog ${APACHE_LOG_DIR}/access.log combined\n\
-</VirtualHost>' > /etc/apache2/sites-available/000-default.conf
+# Copy custom Apache virtualhost config
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 
-# Copy project files
+# Copy application files
 COPY . /var/www/html/
 
-# Set appropriate directory permissions
+# Permissions
 RUN chown -R www-data:www-data /var/www/html
 
-EXPOSE 80
+EXPOSE 8080
 
-# Dynamically set Apache port at container boot from Railway's $PORT
-CMD ["sh", "-c", "PORT=${PORT:-80} && sed -i \"s/Listen [0-9]*/Listen $PORT/g\" /etc/apache2/ports.conf && sed -i \"s/<VirtualHost \\*:[0-9]*>/<VirtualHost \\*:$PORT>/g\" /etc/apache2/sites-available/000-default.conf && exec apache2-foreground"]
+# Dynamically bind to Railway's $PORT (defaults to 8080) and start Apache
+CMD sed -i "s/Listen 80/Listen ${PORT:-8080}/" /etc/apache2/ports.conf && sed -i "s/<VirtualHost \*:80>/<VirtualHost \*:${PORT:-8080}>/" /etc/apache2/sites-available/000-default.conf && exec apache2-foreground
