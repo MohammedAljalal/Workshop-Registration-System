@@ -18,7 +18,16 @@ if (!defined('BASE_URL')) {
                    ($_SERVER['SERVER_PORT'] ?? 80) == 443 ||
                    (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
         $protocol = $isHttps ? 'https' : 'http';
-        $host     = $_SERVER['HTTP_HOST'];
+
+        // Use forwarded host from reverse proxies if available
+        $host = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'];
+
+        // Remove container internal port (e.g. 8080) when behind SSL proxy
+        if ($isHttps || isset($_SERVER['HTTP_X_FORWARDED_HOST'])) {
+            $hostParts = explode(':', $host);
+            $host = $hostParts[0];
+        }
+
         $uri      = $_SERVER['REQUEST_URI'] ?? '';
         $subPath  = str_contains($uri, '/workshop-registration-system') ? '/workshop-registration-system' : '';
         define('BASE_URL', $protocol . '://' . $host . $subPath);
